@@ -1,24 +1,122 @@
-******** Expound on US11.01.01; for Exception 2.0.2, we should probably have a field in the User's preferences regarding the default geolocation to be assigned to User-created Items. When a User obtains an Item from another User (through a completed Trade), should the newly-obtained Item's geolocation be updated? If so, should it be updated to the default value?
-1) Add Item Participating Actors: Owner, System Goal: Successfully add an Item. Trigger: Owner chooses add item option. Precondition: Owner has an item they would like to add. Postcondition: On success, item and properties are added into inventory.
-Basic Flow: 1. System prompts user for the Item's properties. 2. Owner fills in form and confirms details. 3. System adds item and properties to inventory, and uploads Shared items. System returns user to inventory screen.
-Exceptions: 2.0.1 If the Owner specifies an Item quantity greater than 1, then, upon the successful creation of the Item, the System will create a unique page for each such Item. 2.0.2 If no geolocation is specified for the Item, then a default value will be assigned. 2.1 Owner tries confirming details without filling in all required information. 2.1.1 System prompts Owner, reminding of required information. 2.1.2 Owner may choose to enter correct information or cancel entry. 2.2 Photo size is too large 2.2.1 System prompts Owner, informing them that they have exceeded that maximum allowed photo size 2.2.2 Owner may choose different photo. 3.1 Network is not available to upload item. 3.1.1 Server informs Owner that item will be uploaded when network is available. Item is stored locally.
-Qualities: If network is not available, system will store item locally, and push it to the network when it’s available. Constraints: -Photos must be less than 65536 bytes -All entries require a name, category, quantity,quality,and permission. Includes: Extends: ViewInventory Related Artifacts: US01.01.01, US01.03.01, US01.06.01, US01.07.01, US06.04.01, US06.06.01, US09.01.01, US11.01.01
-2) EditInventoryItem Participating Actors: Owner, System Goal: Successfully edit or delete inventory item. Trigger: Owner chooses edit item option. Precondition: Owner has an item they would like to edit. Postcondition: On success, item properties are updated or item is removed.
-Basic Flow: 1. System displays item information to Owner in an editable form. 2. Owner may edit specific fields, or delete entire item. Confirms choice(s). 3.1 On delete choice, System prompts Owner for Confirmation. 3.2 System updates item properties. 4.1 Owner confirms delete. 5. System returns Owner to inventory screen.
-Exceptions: 2.1 Owner deletes required field without re-filling it. 2.1.1 System prompts Owner, reminding of required information. 2.1.2 Owner may choose to enter correct information or cancel edit. On Cancel, Previous value is restored. 2.2 New Photo size is too large 2.2.1 System prompts Owner, informing them that they have exceeded that maximum allowed photo size 2.2.2 Owner may choose different photo. 3.1 Network is not available to upload changes. 3.1.1 Server informs Owner that changes will be uploaded when network is available. Changes are stored locally.
-Qualities: If network is not available, system will store changes locally, and push it to the network when it’s available. Constraints: -Photos must be less than 65536 bytes -All entries require a name, category, quantity, quality, and permission. Includes: Extends: ViewInventory Related Artifacts: US01.01.01, US01.03.01, US01.04.01, US01.05.01, US01.06.01, US01.07.01, US06.04.01, US06.06.01, US09.01.01, US11.04.01
-3) EditItemPhoto Participating Actors: Owner, System Goal: Successfully remove item photo receipt and replace with a new one Trigger: Owner long clicks item photo during EditInventoryItem Precondition: Owner wants to replace item photo Postcondition: On success, owner replaces item photo receipt with a new photo receipt
-Basic Flow: 1. System prompts owner to confirm edit photo option 2. Owner confirms option 3. System displays a list of photos from the owner’s phone 4. Owner selects photo 5. System replaces current item photo receipt with owner’s selection
-Exceptions: 3. Owner’s phone does not possess any photos 3.1 System displays message showing owner does not have any pictures available, and must have pictures in order to replace the current one 3.2 Owner dismisses message 3.3 System returns owner to EditInventoryItem 4. Photo size is too large 4.1 System prompts Owner, informing them that they have exceeded that maximum allowed photo size 4.2 Owner may choose different photo.
-Qualities: Constraints: -Photos must be less than 65536 bytes Includes: Extends: EditInventoryItem Related Artifacts US06.03.01
-4) ViewInventory Participating Actors: Owner, System Goal: Successfully view inventory. Trigger: Owner navigates to inventory. Precondition: Owner wants to view their inventory items. Postcondition: On success, owner navigates to inventory or item in inventory.
-Basic Flow: 1. System displays home screen. 2. Owner selects inventory from main menu. 3. Systems displays inventory screen. 4. Owner can browse inventory and select item to view.
-Exceptions: Qualities: Constraints: Includes: AddInventoryItem, EditInventoryItem Extends: Related Artifacts: US01.02.01, US01.03.01
-5) AddAccount Participating Actors: User, System Goal: User can create a user account Trigger: User chooses account creation from login screen. Precondition: User wishes to create a new account Postcondition: System stores User’s profile and account information.
-Basic Flow: 1. User chooses new account from login screen. 2. System prompts User to create a new profile. 3. User enters required information 4. System stores User profile, and forwards user to Home Screen where part of their profile is displayed.
-Exceptions: 3.1 User account already exists 3.1.1 System informs User that the username they have chosen already exists. 3.1.2 User may choose new username or return to the login screen. 3.2 User has not supplied all required information 3.2.1 System prompts User to fill in required information. 3.2.2 User may fill in required information or cancel account set up. 3.3 Network is not available on profile creation. 3.3.1 System informs User that they need to connect to a network in order to create account.
-Qualities: User’s account will be unique. User will be able to edit non-unique information at any time. User will be able to choose in their profile whether or not to download images.
-Constraints: -User must be connected to network for initial account creation to ensure a unique username. -Profile photos must be less than 65536 bytes. -User account must include username and email. Includes: EditProfile Extends: Related Artifacts: US02.04.01,US10.01.01
+1) Add Item   
+Participating Actors: Owner, System   
+Goal: To successfully add an Item.   
+Trigger: The Owner selects an option that creates an Item.   
+Precondition:  
+Postcondition: On success, the Item with user-specified properties is added to the Owner's Inventory.  
+Basic Flow:  
+ 1. The System prompts the Owner for the Item's properties.   
+2. The Owner specifies the Item's mandatory properties, which are:  
+	*Name;  
+	*Quantity;  
+	*Quality (one of “excellent,” “good,” or “poor”);  
+	*Category (one of predefined categories);  
+	*Privacy setting (one of “private” or “public”);  
+	*Geolocation (latitude/longitude pair); and  
+	*Comments (provided by the Owner).  
+Optionally, the Owner may also upload Photos of the Item.  
+3. Upon selecting Add, the System adds the Item, together with its properties, to the Owner's Inventory and uploads the Item to the server, if the Item is not private.   
+4. The System returns the Owner to his/her Inventory.  
+Exceptions: 2.0 If no geolocation is specified for the Item, then a default value will be assigned. 
+2.1 Owner tries confirming details without filling in all the required information. 2.1.1 The System indicates that the Owner did not provide all the required information; the supplied information persists and the Owner may add more information and try adding the Item again. 2.1.2 The Owner may choose to enter correct information or cancel the entry. 2.2 The Photo size is too large (exceeds 65 536 bytes).  
+2.2.1 The System indicates that the Owner selected a Photo that exceeds the maximum permissible Photo size   2.2.2 The Owner may delete any of the Item's Photos. 3.1 The Owner is not connected to the network. 3.1.1 The System informs the Owner that the Item will be uploaded to the server when the Owner next connects to the network; in the meantime, the Item is stored locally.  
+
+Qualities: If the Owner is not connected to the network, the System will store the Item locally and push the Item to the network when the Owner next connects to it.  
+Constraints: -Photos must be less than 65536 bytes.  
+-All entries require a name, category, quantity, quality, privacy setting, geolocation, and Item comments.   
+Includes:   
+Extends: ViewInventory, EditItemPhoto Related Artifacts: US01.01.01, US01.03.01, US01.06.01, US01.07.01, US06.01.01, US06.03.01, US06.04.01, US09.01.01, US11.01.01, US11.03.01  
+
+2) Edit Item
+ Participating Actors: Owner, System   
+Goal: To successfully edit or delete an Item.   
+Trigger: The Owner selects the option to edit an Item.  
+ Precondition:    
+Postcondition: On success, the Item's properties are updated or the Item is removed.  
+Basic Flow:   
+1. The System displays editable Item information to the Owner.  
+2. The Owner may edit the Item's properties, delete the Item, or cancel the editing of the Item.  
+3.1 On delete choice, the System prompts the Owner to confirm his/her choice.  
+3.2 The System updates the Item. 4.1 The Owner confirms his/her choice to delete the Item. 5. The System returns the Owner to his/her Inventory.  
+Exceptions:   
+2.1 The Owner clears a required Item property without re-specifying it. 2.1.1 The System indicates that the Owner must specify all the required properties.  
+2.1.2 The Owner may choose to provide the required information or cancel the edit. On cancelling, the Item retains its original properties. 2.2 The New Photo size is too large.  
+2.2.1 The System indicates that the Owner has exceeded the maximum permissible photo size.  
+2.2.2 The Owner may select the option to add or edit any of the Item's Photos. 3.1 The Owner is not connected to the network. 3.1.1 The System indicates that the Owner is not connected to the network and that his/her changes will be uploaded to the server when he/she next connects to the network; in the meantime, the changes are stored locally.  
+Qualities: If the Owner is not connected to the network, the System will store the changes locally and push them to the network when he/she next connects to it.  
+Constraints: -Photos must be less than 65536 bytes -All entries require a name, category, quantity, quality, privacy setting, geolocation, and Item comments.   
+Includes:  
+ Extends: ViewInventory   
+Related Artifacts: US01.01.01, US01.03.01, US01.04.01, US01.05.01, US01.06.01, US01.07.01, US06.03.01, US06.04.01, US09.01.01, US11.04.01  
+
+3) Edit Item Photo   
+Participating Actors: Owner, System  
+ Goal: To successfully remove an Item Photo receipt and replace it by a new one. Trigger: The Owner long clicks an Item Photo.  
+Precondition:   
+Postcondition: On success, the Owner either replaces the Item Photo receipt by a new Photo receipt or removes a Photo without replacing it.  
+Basic Flow:  
+ 1. The System prompts the Owner to confirm his/her decision to remove the Photo.  
+ 2. The Owner confirms his/her decision to remove the Photo.  
+ 3. The System displays a list of Photos from the Owner’s device.  
+ 4. The Owner selects a Photo. 5. The System replaces the current Item Photo receipt by the Owner’s selected Photo.  
+Exceptions:  
+ 3. The Owner’s phone does not have any available photos.   
+3.1 The System displays a message indicating that the Owner does not have any pictures available and must have pictures in order to replace the current one.  
+3.2 The System returns the Owner to the last activity.  
+4. The Photo size is too large.  
+4.1 The System indicates that the Owner has exceeded the maximum permissible photo size.  
+4.2 The Owner may choose a different photo.  
+4.3 The Owner does not choose a replacement Photo.  
+Qualities:  
+ Constraints: -Each Photo must be less than 65536 bytes.   
+Includes:  
+ Extends: Edit Item   
+Related Artifacts: US06.01.01, US06.03.01, US06.04.01  
+
+4) View Own Inventory  
+ Participating Actors: Owner, System   
+Goal: To successfully view the Owner's own Inventory.   
+Trigger: The Owner navigates to his/her Inventory.   
+Precondition:  
+Postcondition: On success, the Owner navigates to his/her Inventory.  
+Basic Flow:   
+1. The System displays the Owner's Inventory.   
+2. Within the Owner's Inventory, the Owner can browse his/her Items, add an Item, or edit an existing Item.  
+Exceptions:   
+1. In Step 1, if the Owner is not connected to the network, then the System displays a cached version of his/her Inventory, if one exists. If a cached version of the Owner's Inventory does not exist, then the System indicates that the Owner's Inventory cannot be displayed.
+Qualities:  
+ Constraints:   
+Includes:  
+Extends:  Add Item, Edit Item  
+Related Artifacts: US01.02.01, US01.03.01, US09.03.01  
+
+5) Add Account  
+ Participating Actors: User, System   
+Goal: To successfully create a User account.   
+Trigger: The User enters a non-existent, Smart Trader username in the login screen.  
+Precondition:  
+Postcondition: The System stores the User’s account information, Profile, and settings.  
+Basic Flow:   
+2. The System prompts User to create a new profile.  
+ 3. The User enters the required information.  
+ 4. The System stores the User's account information, Profile, and settings, and directs him/her to the Home Screen.  
+Exceptions:
+ 3.1 User account already exists  
+ 3.1.1 System informs User that the username they have chosen already exists.   
+3.1.2 User may choose new username or return to the login screen.   
+3.2 User has not supplied all required information  
+ 3.2.1 System prompts User to fill in required information.   
+3.2.2 User may fill in required information or cancel account set up.   
+3.3 Network is not available on profile creation.   
+3.3.1 System informs User that they need to connect to a network in order to create account.  
+Qualities:  User’s account will be unique. User will be able to edit non-unique information at any time. User will be able to choose in their profile whether or not to download images.  
+Constraints:  
+-User must be connected to network for initial account creation to ensure a unique username. -Profile photos must be less than 65536 bytes.   
+-User account must include username and email.  
+ Includes: EditProfile   
+Extends:   
+Related Artifacts: US02.04.01,US10.01.01  
+
 6) EditFriendList Participating Actors: Owner, System Goal: Successfully add or remove a friend. Trigger: Owner chooses edit friends option. Precondition: Owner wants to add or remove a friend from their friends list. and Owner’s in “Friends” activity. Postcondition: On success, owner will have added or removed a friend from their friends list.
 Basic Flow: 1. System displays friends list. 2.1 Owner selects add friend 2.2 Owner selects friend and then remove. 3.1 System prompts Owner for a username. 4.1 User enters a username. 5.1 On success, Owner and friend are no longer on each other's friends lists. 5.2 System adds Owner and friend to each other’s friends lists.
 Exceptions: 5.1 Owner enters username that does not exist. 5.1.1 System informs Owner that user does not exists. 5.1.2 System prompts Owner for another username.
@@ -107,7 +205,37 @@ Qualities: Constraints: Includes: Extends: Related Artifacts:
 Basic Flow: 1. The application obtains the User's geolocation and stores it internally. 2. The System displays the latitude-longitude pair of the retrieved geolocation.
 Exceptions: 1.2.1 In Step 1, if the application does not have permission to retrieve the User's geolocation, then the retrieval of the User's geolocation is aborted and the System displays an error message to the User stating that his/her geolocation could not be obtained. This use case ends. 1.2.2 In Step 1, if the retrieval of the User's geolocation times out (be it resulting from network issues or otherwise), then the System displays an error message to the User stating that his/her geolocation could not be obtained. This use case ends.
 Qualities: Constraints: The retrieval of the User's geolocation times out after 10 seconds. Includes: Extends: Related Artifacts: US11.03.01
-24) Participating Actors: Goal: Trigger: Precondition: Postcondition:
+24) View Top Traders
+Participating Actors: User, System
+Goal:  To view the Top Traders in Smart Trader.
+Trigger: The User selects the option to view the Top Traders (e.g., from the Main Menu).
+Precondition:  
+Postcondition: The System displays a list of the Top Traders.
 Basic Flow:
+1. The System displays a list of the Top Traders in Smart Trader.
 Exceptions:
-Qualities: Constraints: Includes: Extends: Related Artifacts:
+1. In Step 1, if the User is not connected to the network, then the System indicates that the Top Traders could not be loaded.
+2. In Step 1, if there does not exist a Top Trader in Smart Trader, then the System indicates that no Users are Top Traders.
+Qualities: 
+Constraints:  -The User must be connected to the network to execute the Main Flow.
+Includes: 
+Extends: 
+Related Artifacts: US12.01.01
+
+25) Clone Item
+Participating Actors: User, Owner, System
+Goal:  To clone an Item.
+Trigger: The User chooses the option to clone an Owner's Item when viewing an Item.
+Precondition:  The Item to clone either belongs to the User (the User is the Owner) or the Item belongs to an Owner, who isn't the User, and the Item is not private.
+Postcondition: A Clone of the Item that the User chose to clone is added to his/her Inventory.
+Basic Flow:
+1. The System prompts the User to add the Item, with the default properties' being those of the Item to clone, as per the use case Add Item.
+2. Upon success of the Add Item use case, the System adds the Clone to the User's Inventory.
+Exceptions:
+1. If the Item is no longer in the Owner's possession when the User adds the Clone, then the Photos, if any, will not be cloned with the Item.
+
+Qualities: 
+Constraints:  The Constraints are the same as those of the use case Add Item.
+Includes: 
+Extends:  Add Item, View Item
+Related Artifacts: US13.01.01
