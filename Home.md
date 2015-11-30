@@ -22,7 +22,7 @@ https://github.com/CMPUT301F15T16/Team16Project/blob/master/docs/testCases
 
 **Release Planning**
 
-https://github.com/CMPUT301F15T16/Team16Project/wiki/Project-Part-5-Release-Plan
+https://github.com/CMPUT301F15T16/Team16Project/wiki/Part-5-Release-Plan
 
 **Storyboard**
 
