@@ -10,7 +10,7 @@ Basic Flow:
 	*Name;  
 	*Quantity;  
 	*Quality (one of “excellent,” “good,” or “poor”);  
-	*Category (one of predefined categories);  
+	*Category (one of 10 predefined categories);  
 	*Privacy setting (one of “private” or “public”);  
 	*Geolocation (latitude/longitude pair); and  
 	*Comments (provided by the Owner).  
@@ -27,9 +27,9 @@ Constraints: -Photos must be less than 65536 bytes.
 Includes:   
 Extends: ViewInventory, EditItemPhoto Related Artifacts: US01.01.01, US01.03.01, US01.06.01, US01.07.01, US06.01.01, US06.03.01, US06.04.01, US09.01.01, US11.01.01, US11.03.01  
 
-2) Edit Item
- Participating Actors: Owner, System   
-Goal: To successfully edit or delete an Item.   
+2) Edit Item  
+ Participating Actors: Owner, System    
+Goal: To successfully edit or delete an Item.     
 Trigger: The Owner selects the option to edit an Item.  
  Precondition:    
 Postcondition: On success, the Item's properties are updated or the Item is removed.  
