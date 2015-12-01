@@ -113,10 +113,25 @@ Constraints:
 Extends:  Edit Profile  
 Related Artifacts: US02.04.01   
 
-6) EditFriendList Participating Actors: Owner, System Goal: Successfully add or remove a friend. Trigger: Owner chooses edit friends option. Precondition: Owner wants to add or remove a friend from their friends list. and Owner’s in “Friends” activity. Postcondition: On success, owner will have added or removed a friend from their friends list.
-Basic Flow: 1. System displays friends list. 2.1 Owner selects add friend 2.2 Owner selects friend and then remove. 3.1 System prompts Owner for a username. 4.1 User enters a username. 5.1 On success, Owner and friend are no longer on each other's friends lists. 5.2 System adds Owner and friend to each other’s friends lists.
-Exceptions: 5.1 Owner enters username that does not exist. 5.1.1 System informs Owner that user does not exists. 5.1.2 System prompts Owner for another username.
-Qualities: Constraints: Includes: Extends: Related Artifacts: US02.01.02, US02.02.01, US02.03.01
+6) Edit Friend List  
+ Participating Actors: Owner, System   
+Goal: To successfully add or remove a Friend.   
+Trigger: The Owner selects the option to edit Friends.  
+ Precondition: The Owner wants to add or remove a friend from their friends list. and Owner’s in “Friends” activity.   Postcondition: On success, owner will have added or removed a friend from their friends list.  
+Basic Flow:  
+ 1. System displays friends list.   
+2.1 Owner selects add friend   
+2.2 Owner selects friend and then remove. 3.1 System prompts Owner for a username. 4.1 User enters a username. 5.1 On success, Owner and friend are no longer on each other's friends lists. 5.2 System adds Owner and friend to each other’s friends lists.  
+Exceptions:   
+5.1 Owner enters username that does not exist.   
+5.1.1 System informs Owner that user does not exists.   
+5.1.2 System prompts Owner for another username.
+Qualities:   
+Constraints:  
+ Includes:   
+Extends:  
+ Related Artifacts: US02.01.02, US02.02.01, US02.03.01  
+
 7 ) BrowseFriendsInventory Participating Actors: Borrower, System, Friends Goal: Browse or search the inventory of friends Trigger: Borrower is on a friend's inventory page. Precondition: Borrower wants to browse or search the inventory of friends. Only Items that are public will be viewable. Postcondition: On success, Borrower views their friends inventory.
 Basic Flow: 1. System prompts Borrower for text query or to browse by category. 2.1 Borrower enters text query 2.2 Borrower selects category 3.1 System displays items from friends inventory that match text query. 3.2 Systems displays items from friends inventory that match category.
 Exceptions: 3.1 Item cannot be found. 3.1.1 System tells user no matches are found. 3.2 Network is not available when searching for item 3.2.1 System displays items from a cached inventory of items from friends.
