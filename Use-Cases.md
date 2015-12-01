@@ -93,26 +93,25 @@ Related Artifacts: US01.02.01, US01.03.01, US09.03.01
 5) Add Account  
  Participating Actors: User, System   
 Goal: To successfully create a User account.   
-Trigger: The User enters a non-existent, Smart Trader username in the login screen.  
+Trigger: The User enters a username in the login screen.  
 Precondition:  
 Postcondition: The System stores the User’s account information, Profile, and settings.  
 Basic Flow:   
-2. The System prompts User to enter information to create his/her Profile; all the information is optional. 
+2. The System prompts the User to enter information to create his/her Profile; the only required information is the User's e-mail address. 
  3. The User selects the option to create the Profile.  
  4. The System stores the User's account information, Profile, and settings, and directs him/her to the Home Screen.  
-Exceptions:
- 3.1 User account already exists  
- 3.1.1 System informs User that the username they have chosen already exists.   
-3.1.2 User may choose new username or return to the login screen.   
-3.2 User has not supplied all required information  
- 3.2.1 System prompts User to fill in required information.   
-3.2.2 User may fill in required information or cancel account set up.   
-3.3 Network is not available on profile creation.   
-3.3.1 System informs User that they need to connect to a network in order to create account.  
-Qualities:  User’s account will be unique. User will be able to edit non-unique information at any time. User will be able to choose in their profile whether or not to download images.  
+Exceptions:  
+ 3.1 An account with the User's specified username already exists.  
+ 3.1.1 Smart Trader logs the User in to the account specified by the username so that no new account will be created.  
+3.2 The User selects tho option to proceed in the login screen after entering a username that does not contain at least one letter.
+3.2.1 The System indicates that the User must enter a username that contains at least one letter.
+3.3 The User is not connected to the network when selecting the option to proceed in the login screen.  
+3.3.1 The System informs the User that he/she needs to connect to the network before either logging in or creating an account.  
+Qualities:  The User’s account is unique. The User will be able to edit non-unique account information whether or not the User is connected to the network.
 Constraints:  
--User must be connected to network for initial account creation to ensure a unique username. -Profile photos must be less than 65536 bytes.   
--User account must include username and email.  
+-The User must be connected to the network for the initial account creation to ensure a unique username.  
+ -The Profile photo must be less than 65536 bytes.   
+-The User account must include username and e-mail address.  
  Includes: EditProfile   
 Extends:   
 Related Artifacts: US02.04.01,US10.01.01  
