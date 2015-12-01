@@ -105,7 +105,7 @@ Exceptions:
  3.1.1 Smart Trader logs the User in to the account specified by the username so that no new account will be created.  
 3.2 The User selects tho option to proceed in the login screen after entering a username that does not contain at least one letter.
 3.2.1 The System indicates that the User must enter a username that contains at least one letter.
-3.3 The User is not connected to the network when selecting the option to proceed in the login screen.  
+3.3 The User is not connected to the network when selecting an option that furthers the creation of his/her account.  
 3.3.1 The System informs the User that he/she needs to connect to the network before either logging in or creating an account.  
 Qualities:  The User’s account is unique. The User will be able to edit non-unique account information whether or not the User is connected to the network.
 Constraints:  
