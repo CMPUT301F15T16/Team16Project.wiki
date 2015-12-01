@@ -97,8 +97,8 @@ Trigger: The User enters a non-existent, Smart Trader username in the login scre
 Precondition:  
 Postcondition: The System stores the User’s account information, Profile, and settings.  
 Basic Flow:   
-2. The System prompts User to create a new profile.  
- 3. The User enters the required information.  
+2. The System prompts User to enter information to create his/her Profile; all the information is optional. 
+ 3. The User selects the option to create the Profile.  
  4. The System stores the User's account information, Profile, and settings, and directs him/her to the Home Screen.  
 Exceptions:
  3.1 User account already exists  
