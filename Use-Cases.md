@@ -97,21 +97,21 @@ Trigger: The User enters a username in the login screen.
 Precondition:  
 Postcondition: The System stores the User’s account information, Profile, and settings.  
 Basic Flow:   
-1. The System prompts the User to enter information to create his/her Profile; the only required information is the username and the User's e-mail address. 
+1. The System prompts the User to enter information to create his/her Profile; the only required information is the username and the User's e-mail address.  
  2. The User selects the option to create the Profile.  
  3. The System stores the User's account information, Profile, and settings, and directs him/her to the Home Screen.  
 Exceptions:  
- 1. In Step 1 and Step 2, if an account with the User's specified username already exists, the System logs the User in to the account specified by the username so that no new account will be created.  
-2. In Step 1 and Step 2, if the User selects the option to proceed after entering a username that does not contain at least one letter, the System indicates that the User must enter a username that contains at least one letter.  
+ 1. In Step 1 and Step 2, if an account with the User's specified username already exists, the System logs the User in to the account specified by the username so that no new account will be created.   
+2. In Step 1 and Step 2, if the User selects the option to proceed after entering a username that does not contain at least one letter, the System indicates that the User must enter a username that contains at least one letter.   
 3. In Step 1 and Step 2, if the User is not connected to the network when selecting an option that furthers the creation of his/her account, the System informs the User that he/she needs to connect to the network before either logging in or creating an account.   
-Qualities:  The User’s account is unique. The User will be able to edit non-unique account information whether or not the User is connected to the network.  
+Qualities:  The User’s account is unique. The User will be able to edit non-unique account information whether or not the User is connected to the network.   
 Constraints:  
--The User must be connected to the network for the account creation to ensure a unique username.  
+-The User must be connected to the network for the account creation to ensure a unique username.   
  -The Profile photo must be less than 65536 bytes.   
 -The User account must include username and e-mail address.  
- Includes: 
-Extends:  Edit Profile
-Related Artifacts: US02.04.01  
+ Includes:  
+Extends:  Edit Profile  
+Related Artifacts: US02.04.01   
 
 6) EditFriendList Participating Actors: Owner, System Goal: Successfully add or remove a friend. Trigger: Owner chooses edit friends option. Precondition: Owner wants to add or remove a friend from their friends list. and Owner’s in “Friends” activity. Postcondition: On success, owner will have added or removed a friend from their friends list.
 Basic Flow: 1. System displays friends list. 2.1 Owner selects add friend 2.2 Owner selects friend and then remove. 3.1 System prompts Owner for a username. 4.1 User enters a username. 5.1 On success, Owner and friend are no longer on each other's friends lists. 5.2 System adds Owner and friend to each other’s friends lists.
