@@ -3,6 +3,7 @@ This page is used for documenting instances of software reuse and giving proper 
 Android/Java Code Resource
 --------------------------
 [Splash Screen How To](http://androidexample.com/Splash_screen_-_Android_Example/index.php?view=article_discription&aid=113&aaid=135)
+
 [Custom List View Entry](http://hmkcode.com/android-custom-listview-titles-icons-counter/)
 Icons
 -----
