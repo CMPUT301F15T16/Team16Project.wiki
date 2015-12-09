@@ -39,3 +39,7 @@ https://github.com/CMPUT301F15T16/Team16Project/wiki/UML
 **Reuse Statement**
 
 https://github.com/CMPUT301F15T16/Team16Project/wiki/Reuse-Statement
+
+**Javadoc**
+
+https://github.com/CMPUT301F15T16/Team16Project/wiki/Javadoc
